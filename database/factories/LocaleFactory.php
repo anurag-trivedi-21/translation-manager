@@ -1,0 +1,20 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Locale;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class LocaleFactory extends Factory
+{
+    protected $model = Locale::class;
+
+    public function definition(): array
+    {
+        return [
+            'code' => fake()->unique()->languageCode(),
+            'name' => fake()->country(),
+            'is_active' => fake()->boolean(80),
+        ];
+    }
+}
